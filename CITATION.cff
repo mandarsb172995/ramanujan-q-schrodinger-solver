@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the metadata below."
+title: "ramanujan-q-schrodinger-solver: O(N) Backward-Stable Continued-Fraction Spectral Solver on Exponential Grids"
+type: software
+authors:
+  - family-names: "Bhosale"
+    given-names: "Mandar Sharad"
+    affiliation: "Department of Mathematics, Maharshi Dayanand College of Arts, Science and Commerce, Mumbai"
+repository-code: "https://github.com/mandarsb172995/ramanujan-q-schrodinger-solver"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-07
+keywords:
+  - "q-difference equations"
+  - "continued fractions"
+  - "modified Lentz algorithm"
+  - "radial Schrodinger equation"
+  - "Efimov states"
+  - "numerical linear algebra"
