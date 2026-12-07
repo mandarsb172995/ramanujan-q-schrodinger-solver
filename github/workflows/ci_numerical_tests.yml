@@ -1,0 +1,43 @@
+name: Numerical Accuracy & Multi-Language CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-benchmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install scientific stack
+        run: pip install numpy scipy pytest
+      - name: Run Coulomb & Efimov numerical benchmarks
+        env:
+          PYTHONPATH: python
+        run: |
+          python python/q_schrodinger/lentz_solver.py
+          python python/benchmarks/exp2_efimov_scaling.py
+
+  rust-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust Lentz unit tests
+        working-directory: rust
+        run: cargo test --release
+
+  fortran-quad-precision:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: fortran-lang/setup-fortran@v1
+        with:
+          compiler: gcc
+      - name: Compile IEEE real128 kernel
+        run: gfortran -O3 -std=f2008 -c fortran/q_lentz_kernel.f90 -o /tmp/q_lentz_kernel.o
